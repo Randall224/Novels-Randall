@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>完整之歌 · 水墨动态分镜原型（片一《钉》场57）</title>
+<style>
+  html,body{margin:0;height:100%;background:#e8e2cf;overflow:hidden;font-family:"KaiTi","STKaiti","Kaiti SC","SimSun",serif;}
+  #wrap{position:fixed;inset:0;}
+  svg#stage{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  g.scene{opacity:0;transition:opacity 1.2s ease;}
+  g.scene.on{opacity:1;}
+  #wipe{opacity:0;transition:opacity .9s ease;pointer-events:none;}
+  .cap{position:absolute;color:#191914;opacity:0;filter:blur(10px);transition:opacity 1.6s ease,filter 1.6s ease;user-select:none;text-shadow:0 0 14px rgba(25,25,20,.18);}
+  .cap.on{opacity:.94;filter:blur(0);}
+  #c1{left:37%;top:8%;font-size:9.5rem;}
+  #c2{left:45.5%;top:8%;font-size:9.5rem;}
+  #c3{left:54%;top:8%;font-size:9.5rem;}
+  #c4{left:62.5%;top:8%;font-size:9.5rem;}
+  #seal{position:absolute;left:72.5%;top:10.5%;width:88px;height:88px;background:#a53527;color:#f3eedd;
+        font-size:28px;line-height:1.05;display:flex;align-items:center;justify-content:center;
+        writing-mode:vertical-rl;transform:rotate(-3deg) scale(1.7);opacity:0;transition:all .35s cubic-bezier(.2,1.6,.4,1);
+        box-shadow:0 0 0 3px rgba(165,53,39,.25) inset;}
+  #seal.on{opacity:.92;transform:rotate(-3deg) scale(1);}
+  .loc{position:absolute;left:3.2%;top:4.5%;font-size:1.5rem;color:#5c5546;opacity:0;transition:opacity 1.2s;letter-spacing:.4em;}
+  .loc.on{opacity:.8;}
+  .line{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-size:1.7rem;opacity:0;transition:opacity 1.8s;letter-spacing:.15em;white-space:nowrap;}
+  #ln1{color:#dcc9a0;}#ln2{color:#3c382d;}
+  .line.on{opacity:.9;}
+  #startOv{position:fixed;inset:0;background:#14110d;color:#e8e2cf;display:flex;flex-direction:column;gap:24px;align-items:center;justify-content:center;z-index:10;transition:opacity .6s;}
+  #startOv h1{font-size:2.8rem;font-weight:normal;letter-spacing:.35em;margin:0;}
+  #startOv .sub{font-size:1.05rem;color:#9a927e;letter-spacing:.2em;}
+  #startBtn{background:none;border:1px solid #e8e2cf;color:#e8e2cf;font-size:1.25rem;padding:14px 46px;letter-spacing:.4em;cursor:pointer;font-family:inherit;}
+  #startBtn:hover{background:#e8e2cf;color:#14110d;}
+  #endcard{position:fixed;inset:0;background:rgba(17,15,12,.94);color:#e8e2cf;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:9;}
+  #endcard .t{font-size:2rem;letter-spacing:.25em;}
+  #endcard .s{font-size:1rem;color:#9a927e;letter-spacing:.15em;}
+  #replay{margin-top:10px;background:none;border:1px solid #e8e2cf;color:#e8e2cf;font-size:1rem;padding:9px 30px;letter-spacing:.3em;cursor:pointer;font-family:inherit;}
+  #rip circle{opacity:0;}
+  #rip.run circle{animation:rip 2.7s ease-out forwards;}
+  #rip.run circle:nth-of-type(1){animation-delay:1.5s}
+  #rip.run circle:nth-of-type(2){animation-delay:3.3s}
+  #rip.run circle:nth-of-type(3){animation-delay:5.1s}
+  #rip.run circle:nth-of-type(4){animation-delay:6.9s}
+  #rip.run circle:nth-of-type(5){animation-delay:8.5s}
+  @keyframes rip{0%{opacity:.5;r:14px}100%{opacity:0;r:230px}}
+  #yu{transition:transform 16s linear;}
+  #sun{transition:transform 16s linear;}
+  #duskdim{transition:opacity 16s linear;}
+  #steam{animation:st 3.2s ease-in-out infinite;}
+  @keyframes st{0%,100%{opacity:.25}50%{opacity:.7}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+    </filter>
+    <filter id="inksoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5"/>
+      <feColorMatrix values="0 0 0 0 0.40  0 0 0 0 0.36  0 0 0 0 0.28  0 0 0 0.05 0"/>
+    </filter>
+    <radialGradient id="lamp" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#ecdbb2"/><stop offset="0.55" stop-color="#e7d2a2"/><stop offset="1" stop-color="#dfc48f"/>
+    </radialGradient>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e8cf"/><stop offset="0.55" stop-color="#e2c096"/><stop offset="1" stop-color="#b98a6e"/>
+    </linearGradient>
+    <radialGradient id="sunG" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#c94f2e"/><stop offset="0.65" stop-color="#a93a20"/><stop offset="1" stop-color="#7e2c19"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f3eedd"/>
+  <rect width="1600" height="900" filter="url(#grain)"/>
+
+  <!-- 家中 -->
+  <g id="scHome" class="scene">
+    <rect width="1600" height="900" fill="url(#lamp)"/>
+    <g stroke="#2c2c28" stroke-width="5" fill="none" filter="url(#ink)" opacity="0.8">
+      <rect x="170" y="140" width="370" height="430"/>
+      <line x1="170" y1="283" x2="540" y2="283"/><line x1="170" y1="426" x2="540" y2="426"/>
+      <line x1="293" y1="140" x2="293" y2="570"/><line x1="417" y1="140" x2="417" y2="570"/>
+    </g>
+    <g filter="url(#ink)">
+      <path d="M880 640 q8 -70 92 -70 q84 0 92 70 Z" fill="#26241f"/>
+      <ellipse cx="972" cy="566" rx="36" ry="11" fill="#151410"/>
+    </g>
+    <g id="steam" stroke="#55503f" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#ink)">
+      <path d="M952 548 q-10 -24 4 -42 q14 -18 2 -38"/>
+      <path d="M992 548 q-10 -24 4 -42 q14 -18 2 -38"/>
+    </g>
+    <g fill="#20201d" filter="url(#ink)">
+      <path d="M1150 660 C1138 556 1156 470 1200 446 C1244 470 1262 556 1250 660 Z"/>
+      <circle cx="1202" cy="416" r="27"/>
+      <path d="M1178 394 q24 -30 48 0 q-24 13 -48 0 Z"/>
+    </g>
+    <path d="M1200 470 q44 -10 62 -52" stroke="#20201d" stroke-width="13" fill="none" stroke-linecap="round" filter="url(#ink)"/>
+    
+  </g>
+
+  <!-- 青州井 -->
+  <g id="scWell" class="scene">
+    <rect width="1600" height="900" fill="#efe7d2"/>
+    <ellipse cx="800" cy="96" rx="340" ry="64" fill="#141311" filter="url(#inksoft)"/>
+    <path d="M470 110 L640 840 M1130 110 L960 840" stroke="#2a2823" stroke-width="15" fill="none" filter="url(#ink)"/>
+    <g stroke="#3c392f" stroke-width="9" filter="url(#ink)">
+      <line x1="640" y1="230" x2="960" y2="230"/>
+      <line x1="660" y1="340" x2="940" y2="340"/>
+      <line x1="680" y1="450" x2="920" y2="450"/>
+      <line x1="700" y1="560" x2="900" y2="560"/>
+      <line x1="720" y1="670" x2="880" y2="670"/>
+    </g>
+    <g id="rip" fill="none" stroke="#6a6455">
+      <circle cx="800" cy="150" r="14"/><circle cx="800" cy="150" r="14"/><circle cx="800" cy="150" r="14"/>
+      <circle cx="800" cy="150" r="14"/><circle cx="800" cy="150" r="14"/>
+    </g>
+    <g id="yu" fill="#1d1c19" filter="url(#ink)">
+      <path d="M758 500 l16 -54 l28 0 l16 54 Z"/>
+      <circle cx="778" cy="430" r="18"/>
+      <path d="M742 512 l74 0" stroke="#1d1c19" stroke-width="9"/>
+      <path d="M700 470 l46 6 M854 470 l-46 6" stroke="#1d1c19" stroke-width="8"/>
+    </g>
+    
+  </g>
+
+  <!-- 冀州黄昏 -->
+  <g id="scDusk" class="scene">
+    <rect width="1600" height="900" fill="url(#duskSky)"/>
+    <g id="sun" filter="url(#inksoft)"><circle cx="1180" cy="330" r="112" fill="url(#sunG)" opacity="0.92"/></g>
+    <g fill="#2e2b26" filter="url(#inksoft)">
+      <path d="M0 660 L270 480 L540 660 Z" opacity="0.32"/>
+      <path d="M420 720 L780 440 L1140 720 Z" opacity="0.55"/>
+      <path d="M900 740 L1300 490 L1600 740 Z" opacity="0.8"/>
+      <rect x="0" y="720" width="1600" height="180"/>
+    </g>
+    <rect id="duskdim" width="1600" height="900" fill="#5a3a2c" opacity="0"/>
+    
+  </g>
+
+  <g id="wipe" filter="url(#inksoft)" style="opacity:0">
+    <circle cx="800" cy="450" r="1250" fill="#161512"/>
+  </g>
+</svg>
+
+<div class="cap" id="c1">候</div>
+<div class="cap" id="c2">人</div>
+<div class="cap" id="c3">兮</div>
+<div class="cap" id="c4">猗</div>
+<div id="seal">九井</div>
+<div class="line" id="ln1">歌声随井传入缝内——他停步，听完，再走。</div>
+<div class="line" id="ln2">歌毕。他继续下行。</div>
+<div class="loc" id="loc1">家 中</div>
+<div class="loc" id="loc2">青 州 井</div>
+<div class="loc" id="loc3">冀 州</div>
+</div>
+
+<div id="startOv">
+  <h1>完整之歌</h1>
+  <div class="sub">《九井封》番外 · 电影一《钉》 · 场57 · 三地一时 · 水墨动态分镜原型</div>
+  <button id="startBtn">开 卷（含合成哼唱「候人兮猗」）</button>
+  <div class="sub">无对白 · 无配器 · 一支哼唱走完三个地方</div>
+</div>
+
+<div id="endcard">
+  <div class="t">歌毕。他继续下行。</div>
+  <div class="s">片一《钉》 · 场57 · 完整之歌 · 水墨动态分镜原型</div>
+  <div class="s">候人兮猗 —— 第一次唱完整，隔着一口井</div>
+  <button id="replay">再 看 一 遍</button>
+</div>
+
+<script>
+const S=id=>document.getElementById(id);
+let ac=null,master=null,t0=null,started=false;
+const cues=[];
+const cue=(t,fn)=>cues.push({t:t,fn:fn,done:false});
+const show=id=>S(id).classList.add('on');
+const hide=id=>S(id).classList.remove('on');
+const capOn=id=>S(id).classList.add('on');
+function wipe(on){S('wipe').style.opacity=on?0.96:0;}
+function cut(showId,hideArr,t){
+  cue(t,function(){wipe(1);});
+  cue(t+0.95,function(){hideArr.forEach(hide);show(showId);});
+  cue(t+1.05,function(){wipe(0);});
+}
+function audioInit(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=0.9;master.connect(ac.destination);
+  const d=ac.createOscillator();d.type='sine';d.frequency.value=65;
+  const d2=ac.createOscillator();d2.type='sine';d2.frequency.value=130;
+  const dg=ac.createGain();dg.gain.value=0;
+  d.connect(dg);d2.connect(dg);dg.connect(master);d.start();d2.start();
+  dg.gain.setValueAtTime(0,ac.currentTime);
+  dg.gain.linearRampToValueAtTime(0.05,ac.currentTime+3);
+}
+function hum(f,st,du){
+  const t=ac.currentTime+st;
+  const o=ac.createOscillator();o.type='triangle';o.frequency.value=f;
+  const v=ac.createOscillator();v.frequency.value=5.1;
+  const vg=ac.createGain();vg.gain.value=f*0.012;v.connect(vg);vg.connect(o.frequency);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=850;
+  const g=ac.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.2,t+0.55);
+  g.gain.setValueAtTime(0.2,Math.max(t+0.56,t+du-0.55));g.gain.linearRampToValueAtTime(0,t+du);
+  o.connect(lp);lp.connect(g);g.connect(master);
+  o.start(t);o.stop(t+du+0.1);v.start(t);v.stop(t+du+0.1);
+}
+const MEL=[
+ [261.63,8,1.8],[329.63,10,1.8],[392.00,12,1.8],[329.63,14,1.6],[293.66,15.6,2.8],
+ [440.00,22,1.8],[392.00,24,1.8],[329.63,26,2.0],[392.00,28,1.6],[293.66,29.6,3.0],
+ [329.63,38,1.8],[392.00,40,1.8],[440.00,42,1.8],[523.25,44,1.6],[440.00,45.6,2.0],[392.00,47.6,2.6],
+ [329.63,53,2.2],[293.66,55.4,2.2],[261.63,57.6,4.6]
+];
+function buildCues(){
+  cue(0.1,function(){S('startOv').style.opacity=0;S('startOv').style.pointerEvents='none';});
+  cue(0.8,function(){S('startOv').style.display='none';});
+  cue(1.0,function(){show('scHome');show('loc1');});
+  cue(8,function(){capOn('c1');});
+  cue(12,function(){capOn('c2');});
+  cut('scWell',['scHome'],20);
+  cue(21.1,function(){show('loc2');S('rip').classList.add('run');S('yu').style.transform='translateY(130px)';});
+  cue(26,function(){capOn('c3');});
+  cut('scDusk',['scWell'],34);
+  cue(35.1,function(){show('loc3');hide('loc2');S('sun').style.transform='translateY(430px)';S('duskdim').style.opacity=0.38;});
+  cue(36.5,function(){capOn('ln1');});
+  cue(40,function(){capOn('c4');});
+  cut('scHome',['scDusk'],50);
+  cue(51.1,function(){show('loc1');hide('loc3');});
+  cue(53.5,function(){S('seal').classList.add('on');});
+  cut('scWell',['scHome'],62);
+  cue(63.1,function(){show('loc2');hide('loc1');S('yu').style.transform='translateY(300px)';});
+  cue(66.5,function(){capOn('ln2');});
+  cue(73,function(){S('endcard').style.display='flex';});
+}
+function tick(ts){
+  if(t0===null)t0=ts;
+  const t=(ts-t0)/1000;
+  cues.forEach(function(c){if(!c.done&&t>=c.t){c.done=true;c.fn();}});
+  requestAnimationFrame(tick);
+}
+S('startBtn').addEventListener('click',function(){
+  if(started)return;started=true;
+  audioInit();
+  MEL.forEach(function(m){hum(m[0],m[1],m[2]);});
+  buildCues();
+  requestAnimationFrame(tick);
+});
+S('replay').addEventListener('click',function(){location.reload();});
+</script>
+</body>
+</html>
